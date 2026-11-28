@@ -1,0 +1,28 @@
+[project]
+name = "a6700fw"
+version = "0.3.1"
+description = "AlphaDeck — community GUI compiling open-source RAM-only Sony ILCE-6700 (FW 2.00) mods, USB driver setup, and verbose CMD research logging"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = [
+  "pycryptodomex>=3.20.0",
+  "PySide6>=6.6.0",
+  "pyusb>=1.2.1",
+  "libusb-package>=1.0.26",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+a6700fw = "a6700fw.cli:main"
+a6700fw-gui = "a6700fw.gui:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+a6700fw = ["assets/driver/*", "assets/payloads/*"]

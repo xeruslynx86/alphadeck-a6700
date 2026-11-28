@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "updated": "2026-11-28",
+  "categories": {
+    "flasher": "Unlock tools you run on Windows with the camera on USB",
+    "experimental": "Advanced RAM / SD-card modules. Higher brick risk; read upstream docs first",
+    "research": "Reverse-engineering notes and offline tooling. Nothing to flash",
+    "companion": "Apps that talk to the camera without modifying firmware",
+    "avoid": "Built for other bodies. Do not run against the a6700"
+  },
+  "sources": [
+    {
+      "repo": "xyzhangxin/sony-a6700-powerful",
+      "name": "Powerful6700",
+      "category": "flasher",
+      "risk": "low",
+      "a6700": true,
+      "recommended": true,
+      "track_releases": true,
+      "windows_asset": "*Windows-x64.zip",
+      "launch_exe": "Powerful6700.exe",
+      "notes": "Main unlock tool for FW 2.00: FTP, shutter when power off, flexible exposure, e-shutter sound, FL2/FL3, custom shutter sounds. Use demo mode (演示) first."
+    },
+    {
+      "repo": "Dant5/ShutterUnlock-a6700",
+      "name": "ShutterUnlock",
+      "category": "flasher",
+      "risk": "low",
+      "a6700": true,
+      "track_releases": true,
+      "windows_asset": "*Windows-x64.zip",
+      "launch_exe": "Shutter*.exe",
+      "notes": "English-only app that unlocks one feature: Shutter When Power Off."
+    },
+    {
+      "repo": "wanghm105/Powerful6700-Windows",
+      "name": "Powerful6700 (old Windows port)",
+      "category": "flasher",
+      "risk": "low",
+      "a6700": true,
+      "track_releases": true,
+      "windows_asset": "*Windows-x64.zip",
+      "launch_exe": "Powerful6700*.exe",
+      "notes": "Older community Windows port. Prefer the upstream Powerful6700 build."
+    },
+    {
+      "repo": "Himpq/Pilot",
+      "name": "Pilot (RAM module manager)",
+      "category": "experimental",
+      "risk": "high",
+      "a6700": true,
+      "track_releases": true,
+      "windows_asset": "*.zip",
+      "notes": "Loads extension modules (e.g. 6K, Menu UI) from the SD card. Read docs/USAGE.md before installing."
+    },
+    {
+      "repo": "Himpq/FireHydrant",
+      "name": "FireHydrant",
+      "category": "experimental",
+      "risk": "high",
+      "a6700": true,
+      "track_releases": true,
+      "windows_asset": "*.zip",
+      "notes": "a6700 research modules: Cine EI, 6K30, SD speed bypass, 1080p supersampling, FL2/FL3. Open Gate in progress. Download drives the hub's Cine EI (RAM) page."
+    },
+    {
+      "repo": "OlliV/fx30_fw",
+      "name": "FX30 firmware research",
+      "category": "research",
+      "risk": "none",
+      "notes": "Same sensor and processor as the a6700. Source of this project's BODYDATA decrypt scripts."
+    },
+    {
+      "repo": "DavidBuchanan314/fwtool.py",
+      "name": "fwtool.py",
+      "category": "research",
+      "risk": "none",
+      "notes": "Sony firmware unpacker (FDAT keys and format)."
+    },
+    {
+      "repo": "DavidBuchanan314/ILCE-7M4-RE",
+      "name": "A7 IV reverse engineering",
+      "category": "research",
+      "risk": "none",
+      "notes": "BootROM, Pico boot and RAM fastboot reference used by Powerful6700."
+    },
+    {
+      "repo": "ma1co/Sony-PMCA-RE",
+      "name": "Sony-PMCA-RE",
+      "category": "research",
+      "risk": "none",
+      "notes": "USB service-mode protocol and authentication reference."
+    },
+    {
+      "repo": "Jimmy6Smiles/Sony-Alpha-Research",
+      "name": "Sony Alpha native extensions",
+      "category": "research",
+      "risk": "none",
+      "notes": "SD-card loaded extensions, tested on the α1 II."
+    },
+    {
+      "repo": "leogenot/sony-a7iv-feature-research",
+      "name": "A7 IV feature research",
+      "category": "research",
+      "risk": "none",
+      "notes": "Service mode, shutter angle and LUT research on a sister body."
+    },
+    {
+      "repo": "YuuLuo/a7c2-service-preload",
+      "name": "A7C II service preload",
+      "category": "research",
+      "risk": "none",
+      "notes": "Jiritsu path and preload code-execution research reused by FireHydrant."
+    },
+    {
+      "repo": "ArcaneLantern/a7iv-open-gate-test",
+      "name": "A7 IV Open Gate tests",
+      "category": "research",
+      "risk": "none",
+      "notes": "Open Gate and 5.7K recording research. Watch for a6700 ports."
+    },
+    {
+      "repo": "Test2049micro/a6700-raw-developer",
+      "name": "a6700 RAW developer",
+      "category": "companion",
+      "risk": "none",
+      "a6700": true,
+      "notes": "Desktop ARW developer with JSON recipes and .cube LUTs. No camera changes."
+    },
+    {
+      "repo": "Saschl/alpha-gps",
+      "name": "alpha-gps (Android)",
+      "category": "companion",
+      "risk": "none",
+      "a6700": true,
+      "notes": "Bluetooth GPS geotagging from an Android phone."
+    },
+    {
+      "repo": "BartoszCichecki/LocationAlpha-ios",
+      "name": "LocationAlpha (iOS)",
+      "category": "companion",
+      "risk": "none",
+      "a6700": true,
+      "notes": "Bluetooth GPS geotagging from an iPhone."
+    },
+    {
+      "repo": "Staacks/alpharemote",
+      "name": "alpharemote (Android)",
+      "category": "companion",
+      "risk": "none",
+      "a6700": true,
+      "notes": "Bluetooth shutter remote: bulb, video start/stop."
+    },
+    {
+      "repo": "jakkuh/sony-alpha-python",
+      "name": "sony-alpha-python",
+      "category": "companion",
+      "risk": "none",
+      "a6700": true,
+      "notes": "Python examples for Sony's PTP remote API over Wi-Fi/LAN."
+    },
+    {
+      "repo": "jongan69/expo-sony-camera",
+      "name": "expo-sony-camera",
+      "category": "companion",
+      "risk": "none",
+      "a6700": true,
+      "notes": "Expo/React Native module for live view and remote capture."
+    },
+    {
+      "repo": "QAQLeonard/a7c2-tools",
+      "name": "a7c2-tools",
+      "category": "avoid",
+      "risk": "high",
+      "notes": "A7C II only. Do not use on the a6700; watch it for features that may get ported."
+    },
+    {
+      "repo": "mingwucn/Sony_research_6700",
+      "name": "a6700 Customizer (mingwucn)",
+      "category": "experimental",
+      "risk": "high",
+      "a6700": true,
+      "track_releases": true,
+      "windows_asset": "*win64.zip",
+      "notes": "Native English + full FTP (incl. playback transfer). Patches appFw.so code, not just settings flags. Author's own 2026-11-02 audit called hardware writes NO-GO pending fixes; a user found FTP missing from the main menu."
+    },
+    {
+      "repo": "ArcaneLantern/a6700-open-gate-test",
+      "name": "a6700 Open Gate test kit",
+      "category": "experimental",
+      "risk": "high",
+      "a6700": true,
+      "notes": "RAM-only 4K and 5.76K 3:2 open-gate test kit for FW 2.00, ported from the A7 IV kits. The repo owner says they have not run it on an a6700; the contributor's recording claims are unverified here. Do not run until checked."
+    },
+    {
+      "repo": "Mehanna98/sony-a6700-open-gate",
+      "name": "Project Wildcard a6700 (RAM-Only Suite)",
+      "category": "experimental",
+      "risk": "low",
+      "a6700": true,
+      "recommended": true,
+      "track_releases": true,
+      "notes": "Audited 2026-11-28 (commit aae2ec7c): 17 RAM-only ELF64/AArch64 payloads for FW 2.00 (0 flash writes, SHA-256 verified against local appFw.so & libmpr.so). Includes native Wildcard + Creative Looks in-camera menus, Open Gate 4K ON/OFF, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack, FX2 FL2/FL3, Fujifilm 8-Sim, and read-only probes."
+    },
+    {
+      "repo": "mingwucn/SonyCameraTool_Download",
+      "name": "SonyCameraTool (mingwucn)",
+      "category": "experimental",
+      "risk": "high",
+      "a6700": true,
+      "track_releases": true,
+      "windows_asset": "SonyCameraTool_v*.zip",
+      "notes": "FTP network/playback + playback filter tweaks. v1.0.0 'restore' reported success while readback still showed patched values; a user confirmed v1.0.1 fixed it."
+    },
+    {
+      "repo": "matheusbgodoi/sony-a6700-open-suite",
+      "name": "sony-a6700-open-suite (RAM + NAND Backup)",
+      "category": "experimental",
+      "risk": "medium",
+      "a6700": true,
+      "notes": "Discovered 2026-11-28: Zero-flash RAM-only suite (Open Gate 4K, Cine EI, FL2/FL3, Shutter Cover, Flex Exposure, FTP) + 4-layer read-only NAND backup and 0x0fd5 CSDrvParam fix. Mirrored for review."
+    },
+    {
+      "repo": "RebornTGW/Sony-Open-Gate-Lab",
+      "name": "Sony Open Gate Lab (Diagnostics)",
+      "category": "research",
+      "risk": "none",
+      "a6700": true,
+      "notes": "Discovered 2026-11-28: Read-only USB PTP/SDIO diagnostics & CAMSET TLV research for a6700/FX30/A7CII."
+    }
+  ]
+}

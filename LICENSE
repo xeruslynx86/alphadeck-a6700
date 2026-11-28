@@ -1,0 +1,21 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+AlphaDeck (a6700fw) is distributed under the GNU General Public License v3.0
+or later (GPL-3.0-or-later), honoring the licenses of the upstream open-source
+projects it bundles and wraps:
+  - Mehanna98/sony-a6700-open-gate (Project Wildcard, GPL-3.0)
+  - Himpq/FireHydrant & Himpq/Pilot
+  - ma1co/Sony-PMCA-RE (GPL-3.0)
+  - OlliV/fx30_fw & DavidBuchanan314/fwtool.py
+  - pbatard/libwdi (wdi-simple.exe, LGPL-3.0 / GPL-3.0)
+
+Full license text: https://www.gnu.org/licenses/gpl-3.0.txt
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE AUTHORS OR UPSTREAM CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.

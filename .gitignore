@@ -1,0 +1,30 @@
+# Python & build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Secrets & local environment
+.env
+.env.*
+
+# Proprietary Sony firmware images & personal dumps (NEVER commit)
+BODYDATA.DAT
+*.DAT
+backup/
+fx30_dump/
+*.tar
+*.bin
+
+# Local runtime state, session logs, & mirrored third-party repos
+workspace/
+tools/downloads/
+tools/sources/
+
+# Local companion / personal workspace folders & notes
+a6700-dormant-lab/
+2026-11-*.md
+sony_a6700_firmware_jailbreak.json
