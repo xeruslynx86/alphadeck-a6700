@@ -69,7 +69,7 @@ def test_startup_disclaimer_dialog_instantiates_with_attribution() -> None:
 def test_radar_excludes_maintainer_own_repos() -> None:
     assert is_excluded_repo("xeruslynx86/a6700-dormant-lab") is True
     assert is_excluded_repo("XerusLynx86/AlphaDeck-a6700") is True
-    assert is_excluded_repo("Mehanna98/sony-a6700-open-gate") is False
+    assert is_excluded_repo("Mehanna98/Project-Wildcard-a6700") is False
     assert is_excluded_repo("Himpq/Pilot") is False
 
 

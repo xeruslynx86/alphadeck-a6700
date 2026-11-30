@@ -15,7 +15,7 @@
 This GUI exists entirely on the shoulders of the developers and researchers below. Please star, read, and support their upstream repositories — they did the actual hard reverse-engineering:
 
 ### Core Engines, Payloads, & USB Transport Bundled Here
-- **[Mehanna98/sony-a6700-open-gate](https://github.com/Mehanna98/sony-a6700-open-gate)** (*Project Wildcard a6700*) — Author of the **17 pure RAM-only ELF64/AArch64 payloads** bundled in `src/a6700fw/assets/payloads/`, including native in-camera Sony `Wildcard` & `Creative Looks` menus, Open Gate 4K `3840×2560` 3:2 ON/OFF, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack (Shutter When Power Off, Flexible Exposure, Native FTP), FX2 `FL2`/`FL3`, Fujifilm 8-Sim Hardware Pack, stock rollback, and read-only probes.
+- **[Mehanna98/Project-Wildcard-a6700](https://github.com/Mehanna98/Project-Wildcard-a6700)** (*Project Wildcard a6700 `v1.0.0`*) — Author of the **17 pure RAM-only ELF64/AArch64 payloads** bundled in `src/a6700fw/assets/payloads/`, including native in-camera Sony `Wildcard` & `Creative Looks` menus (16:9 reload, 4K FPS guard, 3:2 playback toggle), Open Gate 4K `3840×2560` 3:2 ON/OFF, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack (Shutter When Power Off, Flexible Exposure, Native FTP), FX2 `FL2`/`FL3`, Fujifilm 8-Sim Hardware Pack (v4.0 Lmat, Sony Stock default on load), stock rollback, and read-only probes.
 - **[Himpq/FireHydrant](https://github.com/Himpq/FireHydrant)** — Original α6700 RAM-patch research (`Cine EI`, `SD speed bypass`, `FL2/FL3`, `6K30`, `1080p supersampling`) and the `/tmp/jiritsu/` USB staging module (`jiritsu.py`) vendored in `src/a6700fw/vendor/firehydrant/`.
 - **[Himpq/Pilot](https://github.com/Himpq/Pilot)** — Modular runtime AP/CP extension framework for Sony cameras (`Anamorphic DeSqueeze`, `Pilot Canvas` LUMA/RGBW live waveform scopes, `VideoModes` 6K / 2K Open Gate / 1080p 6K-oversampled, `MenuUI`, and hardened CP flash writer with `@zhuorantiancheng`).
 - **[ma1co/Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE)** — The foundational Sony USB MSC → Service-Mode (`0x054C:0x0336`) switch and Senser authentication protocol vendored in `src/a6700fw/vendor/pmca/`.
@@ -86,8 +86,9 @@ AlphaDeck implements the exact transparent research-log reporting architecture b
    - Any webhook token is redacted via `mask_webhook_url()` before printing status lines (`DISCORD_TX_PREP`, `DISCORD_TX_OK`, `DISCORD_TX_OFFLINE`) to the CMD window.
    - If you are offline when closing the GUI, the packet is queued in `workspace/pending_uploads/pending_<id>.json` and retried automatically on the next session close (`flush_pending_uploads()`).
 4. **Cloudflare Worker Relay (`cloudflare_worker/worker.js`):**
-   - So no raw Discord webhook secret is ever exposed in public source code, uploads post to a lightweight Cloudflare Worker relay (`DEFAULT_WEBHOOK_URL` in `src/a6700fw/paths.py`, overridable via `ALPHADECK_WEBHOOK_URL`).
-   - The Worker enforces `POST`-only, validates the `X-AlphaDeck-Session` header, caps body size at `512 KB`, and forwards the multipart upload to an encrypted Cloudflare secret (`env.DISCORD_WEBHOOK_URL`). You can self-host your own relay in 60 seconds by pasting `cloudflare_worker/worker.js` into Cloudflare Workers.
+   - So no raw Discord webhook secret is ever exposed in public source code, uploads post by default to the live Cloudflare Worker relay (`https://a6700-telemetry-relay.xeruslynx86.workers.dev` in `src/a6700fw/paths.py`, overridable via `ALPHADECK_WEBHOOK_URL` or `DORMANT_LAB_WEBHOOK_URL`).
+   - The Worker enforces `POST`-only, validates `X-AlphaDeck-Session` / `X-Dormant-Lab-Session`, caps body size at `512 KB`, and forwards the multipart upload to an encrypted Cloudflare secret (`env.DISCORD_WEBHOOK_URL`). You can self-host your own relay in 60 seconds by pasting `cloudflare_worker/worker.js` into Cloudflare Workers.
+   - Companion 1-by-1 dormant-feature research bench (sharing the same relay): **[xeruslynx86/a6700-dormant-lab](https://github.com/xeruslynx86/a6700-dormant-lab)**.
 
 ---
 

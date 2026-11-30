@@ -25,6 +25,7 @@ tools/downloads/
 tools/sources/
 
 # Local companion / personal workspace folders & notes
+*.code-workspace
 a6700-dormant-lab/
 2026-11-*.md
 sony_a6700_firmware_jailbreak.json
