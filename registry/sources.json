@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "categories": {
     "flasher": "Unlock tools you run on Windows with the camera on USB",
     "experimental": "Advanced RAM / SD-card modules. Higher brick risk; read upstream docs first",
@@ -200,7 +200,7 @@
       "a6700": true,
       "recommended": true,
       "track_releases": true,
-      "notes": "Audited 2026-11-30 (v1.0.0, commit 120684d): 17 RAM-only ELF64/AArch64 payloads for FW 2.00 (0 flash writes, SHA-256 verified against local appFw.so & libmpr.so). Includes polished native Wildcard + Creative Looks in-camera menus (16:9 reload, 4K FPS guard, 3:2 playback toggle), Open Gate 4K ON/OFF, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack, FX2 FL2/FL3, Fujifilm 8-Sim v4.0 Lmat (defaults to Sony Stock on load), and read-only probes."
+      "notes": "Audited 2026-12-01 (v1.0.1, commit 6c3ffdb): 17 RAM-only ELF64/AArch64 payloads for FW 2.00 (0 flash writes, SHA-256 verified against local appFw.so & libmpr.so). Includes polished native Wildcard + Creative Looks in-camera menus (16:9 reload, 4K FPS guard, 3:2 playback toggle), Open Gate 4K ON/OFF, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack, FX2 FL2/FL3, Fujifilm 8-Sim v4.1 Lmat (full 10-bit Acros/Astia highlights via unhooked CP slots, defaults to Sony Stock on load), and read-only probes."
     },
     {
       "repo": "mingwucn/SonyCameraTool_Download",
