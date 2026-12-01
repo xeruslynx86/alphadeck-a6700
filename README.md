@@ -15,7 +15,7 @@
 This GUI exists entirely on the shoulders of the developers and researchers below. Please star, read, and support their upstream repositories — they did the actual hard reverse-engineering:
 
 ### Core Engines, Payloads, & USB Transport Bundled Here
-- **[Mehanna98/Project-Wildcard-a6700](https://github.com/Mehanna98/Project-Wildcard-a6700)** (*Project Wildcard a6700 `v1.0.1`*) — Author of the **17 pure RAM-only ELF64/AArch64 payloads** bundled in `src/a6700fw/assets/payloads/`, including native in-camera Sony `Wildcard` & `Creative Looks` menus (16:9 reload, 4K FPS guard, 3:2 playback toggle), Open Gate 4K `3840×2560` 3:2 ON/OFF, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack (Shutter When Power Off, Flexible Exposure, Native FTP), FX2 `FL2`/`FL3`, Fujifilm 8-Sim Hardware Pack (v4.1 Lmat, full 10-bit Acros/Astia highlights, Sony Stock default on load), stock rollback, and read-only probes.
+- **[Mehanna98/Project-Wildcard-a6700](https://github.com/Mehanna98/Project-Wildcard-a6700)** (*Project Wildcard a6700 `v1.3`*) — Author of the **20 pure RAM-only ELF64/AArch64 payloads** bundled in `src/a6700fw/assets/payloads/`, including 3 native in-camera Sony menus (`Wildcard`, `Creative Looks` with two-line Fuji `Rec WB` Kelvin/shift notes, and Red #4 `Shooting Mode -> De-Squeeze Display`), **Hardware 1.3x Anamorphic De-Squeeze** (`2.31:1` on LCD/EVF/HDMI + synced AF boxes, zero CP code patches), Open Gate 4K `3840×2560` 3:2 ON/OFF, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack (Shutter When Power Off, Flexible Exposure, Native FTP), FX2 `FL2`/`FL3`, Fujifilm 8-Sim Hardware Pack (v4.1 Lmat, full 10-bit Acros/Astia highlights, Sony Stock default on load), stock rollbacks, and read-only probes.
 - **[Himpq/FireHydrant](https://github.com/Himpq/FireHydrant)** — Original α6700 RAM-patch research (`Cine EI`, `SD speed bypass`, `FL2/FL3`, `6K30`, `1080p supersampling`) and the `/tmp/jiritsu/` USB staging module (`jiritsu.py`) vendored in `src/a6700fw/vendor/firehydrant/`.
 - **[Himpq/Pilot](https://github.com/Himpq/Pilot)** — Modular runtime AP/CP extension framework for Sony cameras (`Anamorphic DeSqueeze`, `Pilot Canvas` LUMA/RGBW live waveform scopes, `VideoModes` 6K / 2K Open Gate / 1080p 6K-oversampled, `MenuUI`, and hardened CP flash writer with `@zhuorantiancheng`).
 - **[ma1co/Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE)** — The foundational Sony USB MSC → Service-Mode (`0x054C:0x0336`) switch and Senser authentication protocol vendored in `src/a6700fw/vendor/pmca/`.
@@ -25,10 +25,11 @@ This GUI exists entirely on the shoulders of the developers and researchers belo
 - **[pbatard/libwdi](https://github.com/pbatard/libwdi)** — Creator of `wdi-simple.exe` (bundled in `src/a6700fw/assets/driver/` with SHA-256 verification) powering AlphaDeck's built-in Zadig-free Windows `WinUSB` / `libusb-win32` switcher.
 
 ### Community Unlock Tools, Open-Gate Labs, & Research Tracked in the GUI
-- **[xyzhangxin/sony-a6700-powerful](https://github.com/xyzhangxin/sony-a6700-powerful)** (*Powerful6700*) — Persistent FW 2.00 unlock suite (Shutter When Power Off, Flexible Exposure, FTP, FL2/FL3, Electronic Shutter Sound, 10 custom WAV shutter sounds).
+- **[xyzhangxin/sony-a6700-powerful](https://github.com/xyzhangxin/sony-a6700-powerful)** (*Powerful6700 `v0.5.4`*) — Persistent FW 2.00 unlock suite (Native English menu unlock, Shooting/Playback FTP custom keys, Shutter When Power Off, Flexible Exposure, FL2/FL3, Electronic Shutter Sound, 10 custom WAV shutter sounds).
 - **[Dant5/ShutterUnlock-a6700](https://github.com/Dant5/ShutterUnlock-a6700)** — Dedicated English Windows tool for unlocking Shutter When Power Off with guided verification.
 - **[wanghm105/Powerful6700-Windows](https://github.com/wanghm105/Powerful6700-Windows)** — Community Windows PySide6 + WinUSB port of Powerful6700.
 - **[ArcaneLantern/a6700-open-gate-test](https://github.com/ArcaneLantern/a6700-open-gate-test)** & **[ArcaneLantern/a7iv-open-gate-test](https://github.com/ArcaneLantern/a7iv-open-gate-test)** — RAM-only 4K & 5.76K (`5760×3840`) 3:2 Open Gate test kits and Unicorn planner derivations (with `@resaviewsgit` & `@TaoirTTV`).
+- **[hillofsky/a6700-pilot-video-modes](https://github.com/hillofsky/a6700-pilot-video-modes)** — Open Gate and oversampled video modes for Sony α6700 with Pilot (English & Korean installation guides).
 - **[matheusbgodoi/sony-a6700-open-suite](https://github.com/matheusbgodoi/sony-a6700-open-suite)** — Zero-flash RAM-only suite, 4-layer read-only NAND backup, and `0x0fd5` CSDrvParam research.
 - **[RebornTGW/Sony-Open-Gate-Lab](https://github.com/RebornTGW/Sony-Open-Gate-Lab)** — Read-only USB PTP/SDIO diagnostics and CAMSET TLV research.
 - **[leogenot/sony-a7iv-feature-research](https://github.com/leogenot/sony-a7iv-feature-research)** — Sister-body service-mode, shutter-angle, and LUT research.
@@ -50,15 +51,15 @@ This GUI exists entirely on the shoulders of the developers and researchers belo
 ## What AlphaDeck Bundles Into One Window
 
 1. **Mod Deck (Zero-Flash · RAM-Only for α6700 FW `2.00`):**
-   - **1-Plug Presets:** `Project Wildcard Menus` (~10s — installs native in-camera `Setup -> Operation Customize -> Wildcard` & `Creative Looks` menus), `Direct Cinema Pack (FL2/FL3)`, `Direct Fuji 8-Sim Cinema Pack`, and `Full Pro Deck`.
-   - **17 SHA-256-Pinned Payloads:** Every `.so` is verified offline before USB open (`ELF64 LE`, `ET_DYN`, `EM_AARCH64`, `DT_INIT != 0`, `DT_NEEDED == 0`, `< 64 KB`, exact SHA-256, and zero `/dev/nflash*` / `/cp/cpapp*` / `/setting/BACKUP*` flash markers).
-   - **Read-Only Diagnostics & Live Rollbacks:** AP Fingerprint Probe, Open Gate CP-RAM Probe, Playback Probe, Open Gate OFF, SD Bypass OFF, and Restore Stock Creative Looks.
+   - **1-Plug Presets:** `Project Wildcard Menus` (~10s — installs 3 native in-camera menus: `Wildcard`, `Creative Looks`, and Red #4 `De-Squeeze Display`), `Direct Cinema Pack (FL2/FL3)`, `Direct Fuji 8-Sim Cinema Pack`, and `Full Pro Deck`.
+   - **20 SHA-256-Pinned Payloads:** Every `.so` is verified offline before USB open (`ELF64 LE`, `ET_DYN`, `EM_AARCH64`, `DT_INIT != 0`, `DT_NEEDED == 0`, `< 64 KiB`, exact SHA-256, and zero `/dev/nflash*` / `/cp/cpapp*` / `/setting/BACKUP*` flash markers).
+   - **Read-Only Diagnostics & Live Rollbacks:** AP Fingerprint Probe, Open Gate CP-RAM Probe, Playback Probe, De-Squeeze VDF Probe, Open Gate OFF, De-Squeeze 1.3x OFF, SD Bypass OFF, and Restore Stock Creative Looks.
 2. **USB & Driver (No External Zadig Needed):**
    - Inspects allowlisted Sony `VID 0x054C` PIDs (`0x0E76` α6700 MSC, `0x0336` Service Mode, `0x0E0E` FX30 MSC, `0x047D` MSC) via Windows SetupAPI, installs `WinUSB` or `libusb-win32` with one UAC prompt, pre-stages `0x0336`, and includes a 1-click **Restore Stock USB (`USBSTOR`)** button.
 3. **Firmware Vault:**
    - Optional 100% read-only header/SHA-256 inspector if you drop your own `BODYDATA.DAT` into `backup/a6700/BODYDATA.DAT` or `backup/fx30/BODYDATA.DAT` (*zero Sony firmware files are included in this repo*).
 4. **GitHub Radar:**
-   - Tracks upstream releases/commits across all 26 community repositories above and optionally mirrors source snapshots locally.
+   - Tracks upstream releases/commits across all 27 community repositories above and optionally mirrors source snapshots locally.
 
 ---
 

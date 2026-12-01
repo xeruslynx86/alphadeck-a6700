@@ -58,7 +58,7 @@ def test_dry_run_verify_passes_offline(tmp_path: Path) -> None:
     res = dry_run_verify(logs.append, state_path=state_file)
     assert res["ok"] is True
     assert res["transport"]["msc_pid"] == "0x0E76"
-    assert res["payloads"]["verified"] == 17
+    assert res["payloads"]["verified"] == 20
     st = load_ram_state(state_path=state_file)
     assert st["last_dry_run"]["ok"] is True
 
@@ -152,6 +152,19 @@ def test_sd_bypass_on_and_off_updates_ram_state(tmp_path: Path) -> None:
     ch_off = FakeJiritsuChannel(responses=[b"RESULT=APPLY_OK\nsd_bypass=off\n"])
     run_single_mod("sd_bypass_off", channel_factory=lambda: ch_off, runs_dir=tmp_path / "r2", state_path=state_file)
     assert "sd_bypass" not in load_ram_state(state_path=state_file)["active_mods"]
+
+
+def test_desqueeze_13x_on_and_off_updates_ram_state(tmp_path: Path) -> None:
+    state_file = tmp_path / "ram_session.json"
+    ch_on = FakeJiritsuChannel(responses=[b"RESULT=APPLY_OK feature=desq_optA_m1 mode=1\n"])
+    res_on = run_single_mod("desqueeze_13x", channel_factory=lambda: ch_on, runs_dir=tmp_path / "r1", state_path=state_file)
+    assert res_on["ok"] is True
+    assert "desqueeze_13x" in load_ram_state(state_path=state_file)["active_mods"]
+
+    ch_off = FakeJiritsuChannel(responses=[b"RESULT=DESQ_OFF_OK mode=0 og_active=0\n"])
+    res_off = run_single_mod("desqueeze_13x_off", channel_factory=lambda: ch_off, runs_dir=tmp_path / "r2", state_path=state_file)
+    assert res_off["ok"] is True
+    assert "desqueeze_13x" not in load_ram_state(state_path=state_file)["active_mods"]
 
 
 def test_clean_channel_removes_leftovers() -> None:

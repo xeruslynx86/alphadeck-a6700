@@ -36,17 +36,17 @@ def test_mainwindow_renders_all_5_pages_and_navigates(tmp_path: Path) -> None:
             assert win.stack.currentWidget() is win.pages[key]
             assert win.page_title.text() == win.pages[key].title
 
-        # Verify Mod Deck payload card shows 17/17 verified
+        # Verify Mod Deck payload card shows 20/20 verified
         deck = win.pages["deck"]
-        assert "17/17" in deck.c_pay.value.text()
+        assert "20/20" in deck.c_pay.value.text()
 
         # Verify USB & Driver table lists all 4 allowlisted Sony PIDs
         usb_page = win.pages["usb"]
         assert usb_page.table.rowCount() == 4
 
-        # Verify Firmware Vault payload table lists all 17 bundled payloads
+        # Verify Firmware Vault payload table lists all 20 bundled payloads
         vault_page = win.pages["vault"]
-        assert vault_page.pay_table.rowCount() == 17
+        assert vault_page.pay_table.rowCount() == 20
 
         # Verify live console logging + verbose session capture
         win._log("smoke test message")

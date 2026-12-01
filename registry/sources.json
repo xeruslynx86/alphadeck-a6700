@@ -19,7 +19,7 @@
       "track_releases": true,
       "windows_asset": "*Windows-x64.zip",
       "launch_exe": "Powerful6700.exe",
-      "notes": "Main unlock tool for FW 2.00: FTP, shutter when power off, flexible exposure, e-shutter sound, FL2/FL3, custom shutter sounds. Use demo mode (演示) first."
+      "notes": "Main persistent unlock tool for FW 2.00 (v0.5.4): Native English menu unlock, Shooting/Playback FTP custom keys, shutter when power off, flexible exposure, e-shutter sound, FL2/FL3, 10 custom shutter sounds, and Windows connection diagnostics. Run read-only Check first."
     },
     {
       "repo": "Dant5/ShutterUnlock-a6700",
@@ -200,7 +200,7 @@
       "a6700": true,
       "recommended": true,
       "track_releases": true,
-      "notes": "Audited 2026-12-01 (v1.0.1, commit 6c3ffdb): 17 RAM-only ELF64/AArch64 payloads for FW 2.00 (0 flash writes, SHA-256 verified against local appFw.so & libmpr.so). Includes polished native Wildcard + Creative Looks in-camera menus (16:9 reload, 4K FPS guard, 3:2 playback toggle), Open Gate 4K ON/OFF, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack, FX2 FL2/FL3, Fujifilm 8-Sim v4.1 Lmat (full 10-bit Acros/Astia highlights via unhooked CP slots, defaults to Sony Stock on load), and read-only probes."
+      "notes": "Audited 2026-12-01 (v1.3, commit 6146cc4): 20 RAM-only ELF64/AArch64 payloads for FW 2.00 (0 flash writes, SHA-256 verified against local appFw.so & libmpr.so). Installs 3 native Sony menus (Wildcard, Creative Looks with two-line Fuji Rec WB Kelvin/shift notes, and Red #4 Shooting Mode -> Hardware 1.3x Anamorphic De-Squeeze Display for LCD/EVF/HDMI + synced AF boxes), plus Open Gate 4K ON/OFF, De-Squeeze 1.3x ON/OFF/Probe, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack, FX2 FL2/FL3, Fujifilm 8-Sim v4.1 Lmat, and read-only probes."
     },
     {
       "repo": "mingwucn/SonyCameraTool_Download",
@@ -227,6 +227,14 @@
       "risk": "none",
       "a6700": true,
       "notes": "Discovered 2026-11-28: Read-only USB PTP/SDIO diagnostics & CAMSET TLV research for a6700/FX30/A7CII."
+    },
+    {
+      "repo": "hillofsky/a6700-pilot-video-modes",
+      "name": "a6700 Pilot Video Modes (EN/KO Guides)",
+      "category": "experimental",
+      "risk": "high",
+      "a6700": true,
+      "notes": "Discovered 2026-12-01: Open Gate and oversampled video modes for the Sony a6700 with Pilot (English & Korean installation guides)."
     }
   ]
 }

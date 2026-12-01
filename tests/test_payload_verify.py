@@ -52,11 +52,11 @@ def _make_minimal_valid_elf(*, dt_init: int = 0x1000, dt_needed: int = 0, extra:
     return ehdr + phdr + dyn_bytes + extra
 
 
-def test_all_17_bundled_payloads_pass_manifest_and_elf_checks() -> None:
+def test_all_20_bundled_payloads_pass_manifest_and_elf_checks() -> None:
     res = verify_all_bundled_payloads()
     assert res["ok"] is True
-    assert res["total"] == 17
-    assert res["verified"] == 17
+    assert res["total"] == 20
+    assert res["verified"] == 20
     assert all(c["ok"] for c in res["checks"])
 
 
@@ -66,10 +66,13 @@ def test_manifest_contains_expected_core_modules() -> None:
         "a6700_probe_ro.so",
         "a6700_og_probe_ro.so",
         "a6700_pb_log_ro.so",
+        "a6700_desq_probe_ro.so",
         "a6700_og_menu_ram.so",
         "a6700_looks_pack_ram.so",
         "a6700_og_ram.so",
         "a6700_og_off_ram.so",
+        "a6700_desq_ram.so",
+        "a6700_desq_off_ram.so",
         "a6700_sd_bypass_ram.so",
         "a6700_sd_bypass_off_ram.so",
         "a6700_cine_ei_ram.so",

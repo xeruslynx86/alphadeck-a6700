@@ -43,6 +43,7 @@ class ModDeckPage(Page):
                 button("AP Probe (RO)", lambda: self._run_mod("probe_ro")),
                 button("OG Probe (RO)", lambda: self._run_mod("og_probe_ro")),
                 button("Playback Probe (RO)", lambda: self._run_mod("pb_log_ro")),
+                button("De-Squeeze Probe (RO)", lambda: self._run_mod("desq_probe_ro")),
                 button("Clean Channel", self._clean_channel),
                 button("Power Cycled", self._power_cycled),
                 button("Reports", lambda: open_path(RAM_RUNS)),

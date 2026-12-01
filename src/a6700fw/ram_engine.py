@@ -60,7 +60,7 @@ def _report_succeeded(report_text: str, mode: str) -> bool:
         return bool(report_text.strip()) and "FAIL" not in report_text
     if any(
         marker in report_text
-        for marker in ("RESULT=OK", "RESULT=APPLY_OK", "RESULT=ALREADY_APPLIED", "RESULT=NOTHING_TO_DO", "RESULT=RESTORE_STOCK_OK")
+        for marker in ("RESULT=OK", "RESULT=APPLY_OK", "RESULT=ALREADY_APPLIED", "RESULT=NOTHING_TO_DO", "RESULT=RESTORE_STOCK_OK", "RESULT=DESQ_OFF_OK")
     ):
         return True
     return bool(report_text.strip())

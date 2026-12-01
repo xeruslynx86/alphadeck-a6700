@@ -94,6 +94,8 @@ def record_mod_run(
             active = [m for m in active if m != "open_gate_4k"]
         elif mod_id == "sd_bypass_off":
             active = [m for m in active if m != "sd_bypass"]
+        elif mod_id == "desqueeze_13x_off":
+            active = [m for m in active if m != "desqueeze_13x"]
         elif mod_id not in active:
             active.append(mod_id)
         patch["active_mods"] = active
