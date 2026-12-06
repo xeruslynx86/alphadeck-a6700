@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
   "categories": {
     "flasher": "Unlock tools you run on Windows with the camera on USB",
     "experimental": "Advanced RAM / SD-card modules. Higher brick risk; read upstream docs first",
@@ -51,7 +51,7 @@
       "a6700": true,
       "track_releases": true,
       "windows_asset": "*.zip",
-      "notes": "Loads extension modules (e.g. 6K, Menu UI) from the SD card. Read docs/USAGE.md before installing."
+      "notes": "Loads extension modules (6K/2K Open Gate VideoModes with always-on 3:2 playback & >4096w freeze guard, Live Waveform Canvas, Anamorphic DeSqueeze, Menu UI, Sony Debug Bridge sdb, Still Photo PPLUT1-4 3D LUTs, PilotCpMemService) from exFAT SD card. Includes WBI local backup restore fix (#22) & community.json module registry. Read docs/USAGE.md before installing."
     },
     {
       "repo": "Himpq/FireHydrant",
@@ -149,7 +149,7 @@
       "category": "companion",
       "risk": "none",
       "a6700": true,
-      "notes": "Bluetooth shutter remote: bulb, video start/stop."
+      "notes": "Bluetooth shutter remote: bulb, video start/stop, focus bracketing pulse mode (v1.5)."
     },
     {
       "repo": "jakkuh/sony-alpha-python",
@@ -190,7 +190,7 @@
       "category": "experimental",
       "risk": "high",
       "a6700": true,
-      "notes": "RAM-only 4K and 5.76K 3:2 open-gate test kit for FW 2.00, ported from the A7 IV kits. The repo owner says they have not run it on an a6700; the contributor's recording claims are unverified here. Do not run until checked."
+      "notes": "RAM-only 4K and 5.76K 3:2 open-gate test kit for FW 2.00 + contributed 1080p 59.94p/50p 6K oversampling patch (L41/L42, PR #21) and serial-masked logs (PR #19). Review before running."
     },
     {
       "repo": "Mehanna98/Project-Wildcard-a6700",
@@ -200,7 +200,7 @@
       "a6700": true,
       "recommended": true,
       "track_releases": true,
-      "notes": "Audited 2026-12-01 (v1.3, commit 6146cc4): 20 RAM-only ELF64/AArch64 payloads for FW 2.00 (0 flash writes, SHA-256 verified against local appFw.so & libmpr.so). Installs 3 native Sony menus (Wildcard, Creative Looks with two-line Fuji Rec WB Kelvin/shift notes, and Red #4 Shooting Mode -> Hardware 1.3x Anamorphic De-Squeeze Display for LCD/EVF/HDMI + synced AF boxes), plus Open Gate 4K ON/OFF, De-Squeeze 1.3x ON/OFF/Probe, SD Speed-Class Bypass ON/OFF, Cine EI, Pro Pack, FX2 FL2/FL3, Fujifilm 8-Sim v4.1 Lmat, and read-only probes."
+      "notes": "Audited 2026-12-05 (v1.4, commit 87605a3): 20 RAM-only ELF64/AArch64 payloads for FW 2.00 (0 flash writes, SHA-256 verified against local appFw.so & libmpr.so). Installs 3 native Sony menus: Wild Shooting (Red #4: 4K Open Gate, 3:2 Playback Fix, Hardware 1.3x De-Squeeze Display, Cine EI), Wild Looks (Stock, FX2 FL2/FL3, Fujifilm 8-Sim v4.1, and NEW Leica 8-Look pack with on-camera Rec WB notes), and Wild Setup (SD Speed Bypass, Power-Off Shutter, and NEW Worldwide 5GHz Wi-Fi Unlock)."
     },
     {
       "repo": "mingwucn/SonyCameraTool_Download",
@@ -235,6 +235,24 @@
       "risk": "high",
       "a6700": true,
       "notes": "Discovered 2026-12-01: Open Gate and oversampled video modes for the Sony a6700 with Pilot (English & Korean installation guides)."
+    },
+    {
+      "repo": "zhuorantiancheng/a6700-precapture",
+      "name": "a6700 Pre-Capture (Pilot Module)",
+      "category": "experimental",
+      "risk": "high",
+      "a6700": true,
+      "track_releases": true,
+      "windows_asset": "*.zip",
+      "notes": "Released v5.9.0 (2026-12-05): RAM-only Pre-Capture Pilot module for FW 2.00 (buffers 5/10 frames or time window on half-shutter/AF-ON with 4-tier RAW Headroom, bilingual EN/ZH UI, native C-key/Fn/Memory Recall 1-3; V90 SD card recommended for repeated RAW bursts). Requires Pilot AP (ABI v2) + CP UIPC v4 base on camera + electronic shutter & continuous drive."
+    },
+    {
+      "repo": "Administator-1112/pilot_term",
+      "name": "pilot_term (Pilot SD Command Console)",
+      "category": "experimental",
+      "risk": "high",
+      "a6700": true,
+      "notes": "Discovered 2026-12-06: Camera-side command console for Sony a6700 running Pilot — write command.txt on the SD card, read output.txt back."
     }
   ]
 }
