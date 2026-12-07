@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "categories": {
     "flasher": "Unlock tools you run on Windows with the camera on USB",
     "experimental": "Advanced RAM / SD-card modules. Higher brick risk; read upstream docs first",
@@ -19,7 +19,7 @@
       "track_releases": true,
       "windows_asset": "*Windows-x64.zip",
       "launch_exe": "Powerful6700.exe",
-      "notes": "Main persistent unlock tool for FW 2.00 (v0.5.4): Native English menu unlock, Shooting/Playback FTP custom keys, shutter when power off, flexible exposure, e-shutter sound, FL2/FL3, 10 custom shutter sounds, and Windows connection diagnostics. Run read-only Check first."
+      "notes": "Main persistent unlock tool for FW 2.00 (v0.5.6): Cine EI / Cine EI Quick (Base ISO 800/2500 + 10 video keys), Native English menu unlock, Shooting/Playback FTP custom keys, shutter when power off, flexible exposure (+ 10 video keys), FL2/FL3, 10ms-2s custom shutter sounds (rev 13) + Community Sound Market, and Windows WinError 5 fix. Run read-only Check first."
     },
     {
       "repo": "Dant5/ShutterUnlock-a6700",
@@ -51,7 +51,7 @@
       "a6700": true,
       "track_releases": true,
       "windows_asset": "*.zip",
-      "notes": "Loads extension modules (6K/2K Open Gate VideoModes with always-on 3:2 playback & >4096w freeze guard, Live Waveform Canvas, Anamorphic DeSqueeze, Menu UI, Sony Debug Bridge sdb, Still Photo PPLUT1-4 3D LUTs, PilotCpMemService) from exFAT SD card. Includes WBI local backup restore fix (#22) & community.json module registry. Read docs/USAGE.md before installing."
+      "notes": "Modular AP/CP platform with new Windows Pilot Manager GUI (gui-v0.1.0, built-in libwdi WinUSB + Module Community), True Shutter Angle (shutter-angle-v0.1.0-test.1, 5.6°-360°), VideoModes v0.1.3 Stable (6K/2K OG, always-on 3:2 playback, >4096w freeze guard), Live Waveform Canvas, Anamorphic DeSqueeze, Menu UI, sdb, Still Photo PPLUT1-4 3D LUTs, and PilotCpMemService. exFAT SD recommended; read docs/USAGE.md first."
     },
     {
       "repo": "Himpq/FireHydrant",
@@ -61,7 +61,7 @@
       "a6700": true,
       "track_releases": true,
       "windows_asset": "*.zip",
-      "notes": "a6700 research modules: Cine EI, 6K30, SD speed bypass, 1080p supersampling, FL2/FL3. Open Gate in progress. Download drives the hub's Cine EI (RAM) page."
+      "notes": "a6700 research modules: Cine EI, 6K30, SD speed bypass, 1080p supersampling, FL2/FL3, plus VDF de-squeeze & videoplay IPC playback notes. Download drives the hub's Cine EI (RAM) page."
     },
     {
       "repo": "OlliV/fx30_fw",
@@ -117,7 +117,7 @@
       "name": "A7 IV Open Gate tests",
       "category": "research",
       "risk": "none",
-      "notes": "Open Gate and 5.7K recording research. Watch for a6700 ports."
+      "notes": "Open Gate, 5.7K recording, Big 6 menu & 4-axis Anamorphic IBIS Roll Lock (PR #29) research on A7 IV. Watch for a6700 ports."
     },
     {
       "repo": "Test2049micro/a6700-raw-developer",
@@ -248,11 +248,19 @@
     },
     {
       "repo": "Administator-1112/pilot_term",
-      "name": "pilot_term (Pilot SD Command Console)",
+      "name": "pilot_term (Deprecated -> pilot_sdb)",
       "category": "experimental",
       "risk": "high",
       "a6700": true,
-      "notes": "Discovered 2026-12-06: Camera-side command console for Sony a6700 running Pilot — write command.txt on the SD card, read output.txt back."
+      "notes": "v0.1.1 camera-side SD command console for Pilot (command.txt -> output.txt); marked deprecated on 2026-12-07 in favor of Himpq/Pilot's built-in pilot_sdb."
+    },
+    {
+      "repo": "RafRaf11/transcodr",
+      "name": "transcodr (Android 4:2:2 Converter)",
+      "category": "companion",
+      "risk": "none",
+      "a6700": true,
+      "notes": "Discovered 2026-12-07: Android companion app to convert Sony a6700 4:2:2 video clips for phone playback and WhatsApp sharing. No camera changes."
     }
   ]
 }

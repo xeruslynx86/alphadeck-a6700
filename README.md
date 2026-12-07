@@ -17,7 +17,7 @@ This GUI exists entirely on the shoulders of the developers and researchers belo
 ### Core Engines, Payloads, & USB Transport Bundled Here
 - **[Mehanna98/Project-Wildcard-a6700](https://github.com/Mehanna98/Project-Wildcard-a6700)** (*Project Wildcard a6700 `v1.4`*) — Author of the **20 pure RAM-only ELF64/AArch64 payloads** bundled in `src/a6700fw/assets/payloads/`, including 3 native in-camera Sony menus (**`Wild Shooting`** at Red #4: 4K Open Gate, 3:2 Playback Fix, Hardware 1.3x Anamorphic De-Squeeze, Cine EI; **`Wild Looks`**: Sony Stock, FX2 `FL2`/`FL3`, Fujifilm 8-Sim v4.1, and **Leica 8-Look Hardware Pack** with on-camera `Rec WB` notes; **`Wild Setup`**: SD Speed-Class Bypass, Power-Off Shutter, and **Worldwide 5GHz Wi-Fi Unlock**), standalone ON/OFF rollbacks, and read-only probes.
 - **[Himpq/FireHydrant](https://github.com/Himpq/FireHydrant)** — Original α6700 RAM-patch research (`Cine EI`, `SD speed bypass`, `FL2/FL3`, `6K30`, `1080p supersampling`) and the `/tmp/jiritsu/` USB staging module (`jiritsu.py`) vendored in `src/a6700fw/vendor/firehydrant/`.
-- **[Himpq/Pilot](https://github.com/Himpq/Pilot)** — Modular runtime AP/CP extension framework for Sony cameras (`Anamorphic DeSqueeze`, `Pilot Canvas` LUMA/RGBW live waveform scopes, `VideoModes` 6K / 2K Open Gate / 1080p 6K-oversampled, `Still Photo PPLUT1-4` 3D LUTs, `Sony Debug Bridge (sdb)`, `MenuUI`, `PilotCpMemService`, and hardened CP flash writer with `@zhuorantiancheng`).
+- **[Himpq/Pilot](https://github.com/Himpq/Pilot)** — Modular runtime AP/CP extension framework for Sony cameras (`Pilot Manager v0.1.0` Windows desktop GUI with built-in `libwdi` WinUSB, `True Shutter Angle v0.1.0-test.1` `5.6°–360°`, `VideoModes v0.1.3` Stable 6K / 2K Open Gate / 1080p 6K-oversampled + always-on 3:2 playback, `Anamorphic DeSqueeze`, `Pilot Canvas` LUMA/RGBW live waveform scopes, `Still Photo PPLUT1-4` 3D LUTs, `Sony Debug Bridge (sdb)`, `MenuUI`, `PilotCpMemService`, and hardened CP flash writer with `@zhuorantiancheng`).
 - **[ma1co/Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE)** — The foundational Sony USB MSC → Service-Mode (`0x054C:0x0336`) switch and Senser authentication protocol vendored in `src/a6700fw/vendor/pmca/`.
 - **[YuuLuo/a7c2-service-preload](https://github.com/YuuLuo/a7c2-service-preload)** — Service authentication, Jiritsu `/tmp/jiritsu/libJit.so` path resolution, and preload code-execution research that made zero-flash RAM payloads possible.
 - **[OlliV/fx30_fw](https://github.com/OlliV/fx30_fw)** — Bionz XR / ILME-FX30 firmware research and the `decrypt_fdat.py` / `fdat_to_tar.py` scripts vendored in `tools/vendor/`.
@@ -25,13 +25,13 @@ This GUI exists entirely on the shoulders of the developers and researchers belo
 - **[pbatard/libwdi](https://github.com/pbatard/libwdi)** — Creator of `wdi-simple.exe` (bundled in `src/a6700fw/assets/driver/` with SHA-256 verification) powering AlphaDeck's built-in Zadig-free Windows `WinUSB` / `libusb-win32` switcher.
 
 ### Community Unlock Tools, Open-Gate Labs, & Research Tracked in the GUI
-- **[xyzhangxin/sony-a6700-powerful](https://github.com/xyzhangxin/sony-a6700-powerful)** (*Powerful6700 `v0.5.4`*) — Persistent FW 2.00 unlock suite (Native English menu unlock, Shooting/Playback FTP custom keys, Shutter When Power Off, Flexible Exposure, FL2/FL3, Electronic Shutter Sound, 10 custom WAV shutter sounds).
+- **[xyzhangxin/sony-a6700-powerful](https://github.com/xyzhangxin/sony-a6700-powerful)** (*Powerful6700 `v0.5.6`*) — Persistent FW 2.00 unlock suite (Cine EI / Cine EI Quick with Base ISO 800/2500 + 10 video custom keys, Native English menu unlock, Shooting/Playback FTP custom keys, Shutter When Power Off, Flexible Exposure + 10 video custom keys, FL2/FL3, 10 ms–2 s custom shutter sounds `rev 13`, and Community Shutter Sound Market).
 - **[Dant5/ShutterUnlock-a6700](https://github.com/Dant5/ShutterUnlock-a6700)** — Dedicated English Windows tool for unlocking Shutter When Power Off with guided verification.
 - **[wanghm105/Powerful6700-Windows](https://github.com/wanghm105/Powerful6700-Windows)** — Community Windows PySide6 + WinUSB port of Powerful6700.
-- **[ArcaneLantern/a6700-open-gate-test](https://github.com/ArcaneLantern/a6700-open-gate-test)** & **[ArcaneLantern/a7iv-open-gate-test](https://github.com/ArcaneLantern/a7iv-open-gate-test)** — RAM-only 4K & 5.76K (`5760×3840`) 3:2 Open Gate test kits and Unicorn planner derivations (with `@resaviewsgit` & `@TaoirTTV`).
+- **[ArcaneLantern/a6700-open-gate-test](https://github.com/ArcaneLantern/a6700-open-gate-test)** & **[ArcaneLantern/a7iv-open-gate-test](https://github.com/ArcaneLantern/a7iv-open-gate-test)** — RAM-only 4K & 5.76K (`5760×3840`) 3:2 Open Gate test kits, 1080p 6K-OS patch, and A7 IV Big 6 / 4-axis IBIS Roll Lock research (with `@resaviewsgit` & `@TaoirTTV`).
 - **[hillofsky/a6700-pilot-video-modes](https://github.com/hillofsky/a6700-pilot-video-modes)** — Open Gate and oversampled video modes for Sony α6700 with Pilot (English & Korean installation guides).
 - **[zhuorantiancheng/a6700-precapture](https://github.com/zhuorantiancheng/a6700-precapture)** (*`v5.9.0`*) — RAM-only **Pre-Capture** Pilot module for Sony α6700 FW 2.00 (bilingual EN/ZH UI, 4-tier RAW Headroom, native C-key/Fn & Memory Recall 1–3; requires Pilot AP + CP UIPC v4; V90 SD card recommended for repeated RAW bursts).
-- **[Administator-1112/pilot_term](https://github.com/Administator-1112/pilot_term)** — Camera-side Pilot command console via SD card (`command.txt` → `output.txt`).
+- **[Administator-1112/pilot_term](https://github.com/Administator-1112/pilot_term)** — Camera-side Pilot command console via SD card (`v0.1.1`; deprecated 2026-12-07 in favor of `pilot_sdb`).
 - **[matheusbgodoi/sony-a6700-open-suite](https://github.com/matheusbgodoi/sony-a6700-open-suite)** — Zero-flash RAM-only suite, 4-layer read-only NAND backup, and `0x0fd5` CSDrvParam research.
 - **[RebornTGW/Sony-Open-Gate-Lab](https://github.com/RebornTGW/Sony-Open-Gate-Lab)** — Read-only USB PTP/SDIO diagnostics and CAMSET TLV research.
 - **[leogenot/sony-a7iv-feature-research](https://github.com/leogenot/sony-a7iv-feature-research)** — Sister-body service-mode, shutter-angle, and LUT research.
@@ -45,6 +45,7 @@ This GUI exists entirely on the shoulders of the developers and researchers belo
 - **[Staacks/alpharemote](https://github.com/Staacks/alpharemote)** — Android Bluetooth shutter & video remote.
 - **[jakkuh/sony-alpha-python](https://github.com/jakkuh/sony-alpha-python)** — Python PTP/IP Wi-Fi/LAN remote API examples.
 - **[jongan69/expo-sony-camera](https://github.com/jongan69/expo-sony-camera)** — Expo / React Native live view & remote capture module.
+- **[RafRaf11/transcodr](https://github.com/RafRaf11/transcodr)** — Android app to convert Sony α6700 4:2:2 clips for phone playback and WhatsApp.
 
 *(Maintainer's own companion repositories are intentionally excluded from AlphaDeck's GitHub Radar discovery list so the spotlight stays 100% on other community creators.)*
 
@@ -61,7 +62,7 @@ This GUI exists entirely on the shoulders of the developers and researchers belo
 3. **Firmware Vault:**
    - Optional 100% read-only header/SHA-256 inspector if you drop your own `BODYDATA.DAT` into `backup/a6700/BODYDATA.DAT` or `backup/fx30/BODYDATA.DAT` (*zero Sony firmware files are included in this repo*).
 4. **GitHub Radar:**
-   - Tracks upstream releases/commits across all 29 community repositories above and optionally mirrors source snapshots locally.
+   - Tracks upstream releases/commits across all 30 community repositories above and optionally mirrors source snapshots locally.
 
 ---
 
